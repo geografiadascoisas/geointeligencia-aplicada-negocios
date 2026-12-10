@@ -11,6 +11,4 @@ python py.EDA_Alvaras.py                         # gera eda_alvaras_overview.png
 O CSV usado em aula (baixado em 09/06/2026) está no Release (`fonte_dados_abertos.zip`). Um download novo pode
 trazer pequenas diferenças, porque a base da Prefeitura é atualizada.
 
-Próximo passo: geocodificar. Veja `docs/opcoes_de_geocodificacao.md`.
-
-> 🔒 O geocodificador usado em aula está disponível apenas para alunos matriculados, na plataforma PUCRS Online.
+Próximo passo: geocodificar, porque a tabela não tem coordenadas. Veja `docs/opcoes_de_geocodificacao.md`.

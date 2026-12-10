@@ -5,7 +5,7 @@ algoritmos são os mesmos usados em aula (extraídos do histórico de processame
 
 | Script | O que gera | Requisitos |
 |---|---|---|
-| `pipeline_resultados.py` | Pilares 2 e 3: seleção de bares/restaurantes, KPIs, Gi*, Local Moran's I, custo por galpão (QNEAT3), IDW | QGIS 3.44+, plugins **QNEAT3** e **Hotspot Analysis**, e o **banco completo** com os pontos dos alvarás (🔒 plataforma PUCRS Online, ou gere o seu com o geocodificador de sua escolha) |
+| `pipeline_resultados.py` | Pilares 2 e 3: seleção de bares/restaurantes, KPIs, Gi*, Local Moran's I, custo por galpão (QNEAT3), IDW | QGIS 3.44+, plugins **QNEAT3** e **Hotspot Analysis**, e o **banco completo** com os pontos dos alvarás (🔒 plataforma PUCRS Online, ou gere o seu geocodificando a tabela pública; veja `docs/opcoes_de_geocodificacao.md`) |
 | `johnsnow_resultados.py` | case John Snow: centros, elipses, distância padrão, heatmap, matriz de distância | QGIS 3.44+, plugin **LFTools** |
 
 ```

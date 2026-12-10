@@ -4,4 +4,5 @@ Preenchida por `fonte_dados_abertos.zip` (Releases): o shapefile oficial dos bai
 metadados originais da Prefeitura de Porto Alegre.
 
 > 🔒 O GeoJSON com os alvarás geocodificados usado em aula está **disponível apenas para alunos, na plataforma
-> PUCRS Online**.
+> PUCRS Online**, porque foi gerado com o Google Maps Platform, cujos termos restringem a redistribuição das
+> coordenadas. Veja o README principal.

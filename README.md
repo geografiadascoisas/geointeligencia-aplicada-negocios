@@ -16,11 +16,12 @@ geointeligência em quatro pilares:
 
 Antes dos pilares, há o case histórico do **Dr. John Snow** (cólera, Londres, 1854), com estatística espacial.
 
-> 🔒 **Parte do material é exclusiva para alunos matriculados.** Os pontos dos alvarás geocodificados, o
-> geocodificador usado em aula, as gravações e os slides estão na plataforma **PUCRS Online**, na disciplina
-> *Geointeligência Aplicada a Negócios*. Os alunos devem baixar o pacote completo pela plataforma. Quem não é
-> aluno pode reproduzir tudo geocodificando a tabela pública de alvarás com a ferramenta que preferir
-> ([opções](docs/opcoes_de_geocodificacao.md)).
+> 🔒 **Parte do material é exclusiva para alunos matriculados.** Os pontos dos alvarás geocodificados, as
+> gravações e os slides estão na plataforma **PUCRS Online**, na disciplina *Geointeligência Aplicada a
+> Negócios*. Os alunos devem baixar o pacote completo pela plataforma. Quem não é aluno pode reproduzir tudo
+> geocodificando a tabela pública de alvarás com a ferramenta que preferir
+> ([opções](docs/opcoes_de_geocodificacao.md)). Veja [por que os alvarás não estão georreferenciados
+> aqui](#por-que-os-alvarás-não-estão-georreferenciados-aqui).
 
 ## Como usar
 
@@ -57,14 +58,23 @@ docs/                dicionário de dados e opções de geocodificação
 banco_dados/  fonte_dados/   preenchidas pelos arquivos do Release
 ```
 
-## Por que o geocodificador da disciplina não está aqui?
+## Por que os alvarás não estão georreferenciados aqui?
 
-A ferramenta usada nas aulas foi desenvolvida para uso local e controlado. Ela ainda não tem os mecanismos de
-segurança e privacidade necessários para distribuição pública, como autenticação, proteção das chaves de API,
-limites de upload e tratamento de dados pessoais (LGPD). Também mantém um cache de resultados de serviços cujos
-termos restringem esse armazenamento. Por isso ela está disponível **apenas para alunos matriculados, na
-plataforma PUCRS Online**. Para geocodificar por conta própria, veja
-[`docs/opcoes_de_geocodificacao.md`](docs/opcoes_de_geocodificacao.md).
+A Prefeitura de Porto Alegre publica os alvarás como uma **tabela**, não como dado geográfico: cada registro
+tem só o **logradouro e o bairro**, sem número do imóvel e sem coordenadas. Para colocar os 63.370 alvarás no
+mapa é preciso **geocodificar**, isto é, converter cada endereço em um ponto usando um serviço de geocodificação.
+
+Na disciplina, essa conversão foi feita com o **Google Maps Platform**. Os termos de uso do Google não permitem
+armazenar e redistribuir livremente as coordenadas obtidas pelo serviço. Por isso, este repositório publica:
+
+- a **tabela original** dos alvarás, como baixada da Prefeitura (`fonte_dados_abertos.zip`);
+- os **resultados agregados por bairro** (KPIs, Gi*, Moran, custo de deslocamento), que não reproduzem os pontos;
+- um guia para você mesmo geocodificar a tabela, com opções abertas e gratuitas
+  ([`docs/opcoes_de_geocodificacao.md`](docs/opcoes_de_geocodificacao.md)).
+
+Geocodificar a tabela faz parte do exercício do Pilar 1: escolher o serviço exige comparar precisão, custo,
+limites e licença. Como não há número, o ponto cai no logradouro, e não no imóvel. Isso é suficiente para
+análises agregadas por bairro, mas é uma limitação que deve ficar registrada nos metadados.
 
 ## Correção em relação às aulas gravadas
 
