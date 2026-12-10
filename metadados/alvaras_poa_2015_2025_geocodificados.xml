@@ -256,7 +256,7 @@
       <gmd:resourceConstraints>
         <gmd:MD_LegalConstraints>
           <gmd:useLimitation>
-            <gco:CharacterString>Acesso restrito: coordenadas obtidas pelo Google Maps Platform, cujos termos de uso restringem o armazenamento e a redistribuição dos resultados.. Acesso: Restrito — disponível apenas para alunos matriculados, na plataforma PUCRS Online.</gco:CharacterString>
+            <gco:CharacterString>Acesso restrito: coordenadas obtidas pelo Google Maps Platform, cujos termos de uso restringem o armazenamento e a redistribuição dos resultados. Acesso: não distribuído — geocodifique a tabela pública (ver docs/opcoes_de_geocodificacao.md).</gco:CharacterString>
           </gmd:useLimitation>
           <gmd:accessConstraints>
             <gmd:MD_RestrictionCode codeList="http://www.isotc211.org/2005/resources/Codelist/gmxCodelists.xml#MD_RestrictionCode" codeSpace="ISOTC211/19115" codeListValue="otherRestrictions">otherRestrictions</gmd:MD_RestrictionCode>
@@ -382,10 +382,10 @@
                 <gco:CharacterString>WWW:LINK</gco:CharacterString>
               </gmd:protocol>
               <gmd:name>
-                <gco:CharacterString>(não publicado) — plataforma PUCRS Online</gco:CharacterString>
+                <gco:CharacterString>(não distribuído)</gco:CharacterString>
               </gmd:name>
               <gmd:description>
-                <gco:CharacterString>Distribuição: (não publicado) — plataforma PUCRS Online</gco:CharacterString>
+                <gco:CharacterString>Distribuição: (não distribuído)</gco:CharacterString>
               </gmd:description>
               <gmd:function>
                 <gmd:CI_OnLineFunctionCode codeList="http://www.isotc211.org/2005/resources/Codelist/gmxCodelists.xml#CI_OnLineFunctionCode" codeSpace="ISOTC211/19115" codeListValue="download">download</gmd:CI_OnLineFunctionCode>

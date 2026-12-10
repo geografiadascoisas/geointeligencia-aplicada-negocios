@@ -16,12 +16,9 @@ geointeligência em quatro pilares:
 
 Antes dos pilares, há o case histórico do **Dr. John Snow** (cólera, Londres, 1854), com estatística espacial.
 
-> 🔒 **Parte do material é exclusiva para alunos matriculados.** Os pontos dos alvarás geocodificados, as
-> gravações e os slides estão na plataforma **PUCRS Online**, na disciplina *Geointeligência Aplicada a
-> Negócios*. Os alunos devem baixar o pacote completo pela plataforma. Quem não é aluno pode reproduzir tudo
-> geocodificando a tabela pública de alvarás com a ferramenta que preferir
-> ([opções](docs/opcoes_de_geocodificacao.md)). Veja [por que os alvarás não estão georreferenciados
-> aqui](#por-que-os-alvarás-não-estão-georreferenciados-aqui).
+> 📍 **Os pontos dos alvarás não estão incluídos.** Para fazer os exercícios dos Pilares 1 a 3, geocodifique a
+> tabela pública de alvarás com a ferramenta que preferir ([opções](docs/opcoes_de_geocodificacao.md)). Veja
+> [por que os alvarás não estão georreferenciados aqui](#por-que-os-alvarás-não-estão-georreferenciados-aqui).
 
 ## Como usar
 
@@ -38,8 +35,8 @@ Antes dos pilares, há o case histórico do **Dr. John Snow** (cólera, Londres,
 4. Abra os projetos em `projetos/`: `JohnSnow.qgz`, `Pilar01.qgz` … `Pilar04.qgz`.
 
 Os projetos usam caminhos relativos (`../banco_dados/...`), então **não altere a estrutura de pastas**. Com o
-banco público, as camadas de pontos dos alvarás aparecem como indisponíveis; elas vêm do pacote completo
-(🔒 plataforma) ou da sua própria geocodificação.
+banco público, as camadas de pontos dos alvarás aparecem como indisponíveis até você gravar a sua própria
+geocodificação no banco ([passo a passo](docs/opcoes_de_geocodificacao.md#depois-de-geocodificar)).
 
 ## Estrutura
 

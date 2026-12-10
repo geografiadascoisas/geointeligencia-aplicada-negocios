@@ -8,7 +8,7 @@
 | Resultados agregados por bairro (ano médio, KPIs, Gi*, Local Moran's I) | Release `banco_dados_publico.zip` | Produzidos para a disciplina a partir dos alvarás da Prefeitura | CC BY 4.0 | "Cereda Junior (2026), a partir de dados da Prefeitura de Porto Alegre" |
 | Custo de deslocamento por galpão e superfície IDW | Release `banco_dados_publico.zip` | Produzidos para a disciplina (rede viária OSM + alvarás) | CC BY 4.0, base derivada do OSM sob ODbL | Cereda Junior (2026) e "© colaboradores do OpenStreetMap" |
 | Case John Snow (mortes, bombas e resultados) | Release `john_snow_1854.zip` | Localizações da digitalização de **Robin Wilson** (2011) do mapa de John Snow (1854, domínio público), convertidas em endereços e **geocodificadas com Nominatim/OSM** | Reuso permitido pelo autor com crédito e link; coordenadas sob **ODbL** | "Dados derivados de Robin Wilson, https://johnsnow.rtwilson.com" e "© colaboradores do OpenStreetMap" |
-| 🔒 Alvarás geocodificados (pontos) e banco completo | **Não publicado**: plataforma PUCRS Online (alunos) | Geocodificação com Google Maps Platform | Termos de uso do Google restringem armazenamento e redistribuição | — |
+| Alvarás geocodificados (pontos) usados em aula | **Não distribuído** (geocodifique a tabela pública; ver `docs/opcoes_de_geocodificacao.md`) | Geocodificação com Google Maps Platform | Termos de uso do Google restringem armazenamento e redistribuição | — |
 
 ## Observações
 

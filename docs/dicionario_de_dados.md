@@ -2,12 +2,12 @@
 
 Gerado a partir dos esquemas dos GeoPackages. Campos dos alvarás não listados aqui seguem o dicionário oficial do conjunto *Cadastro de Alvarás* em https://dadosabertos.poa.br.
 
-🔒 = disponível apenas para alunos, na plataforma PUCRS Online.
+📍 = camada de pontos dos alvarás usada em aula; não distribuída (gere a sua geocodificando a tabela pública).
 
 
 ## `alvaras_PortoAlegre_2015_2025`
 
-🔒 Alvarás geocodificados (pontos). EPSG:10665 — plataforma PUCRS. Arquivo: `bdPortoAlegre_geointeligencia.gpkg` · 63.370 registros
+📍 Alvarás geocodificados (pontos). EPSG:10665 — não distribuída. Arquivo: `bdPortoAlegre_geointeligencia.gpkg` · 63.370 registros
 
 | Campo | Tipo | Descrição |
 |---|---|---|
@@ -49,7 +49,7 @@ Gerado a partir dos esquemas dos GeoPackages. Campos dos alvarás não listados 
 
 ## `alvaras_BaresRestaurantes_PortoAlegre_2015_2025`
 
-🔒 Bares e restaurantes não MEI (1.542 pontos) — plataforma PUCRS. Arquivo: `bdPortoAlegre_geointeligencia.gpkg` · 1.542 registros
+📍 Bares e restaurantes não MEI (1.542 pontos) — não distribuída. Arquivo: `bdPortoAlegre_geointeligencia.gpkg` · 1.542 registros
 
 | Campo | Tipo | Descrição |
 |---|---|---|

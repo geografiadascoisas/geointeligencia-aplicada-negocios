@@ -53,8 +53,8 @@ identification:
   fees: Gratuito
   accessconstraints: otherRestrictions
   rights: 'Acesso restrito: coordenadas obtidas pelo Google Maps Platform, cujos termos de uso restringem o armazenamento
-    e a redistribuição dos resultados.. Acesso: Restrito — disponível apenas para alunos matriculados, na plataforma
-    PUCRS Online.'
+    e a redistribuição dos resultados. Acesso: não distribuído — geocodifique a tabela pública (ver
+    docs/opcoes_de_geocodificacao.md).'
   url: https://github.com/geografiadascoisas/geointeligencia-aplicada-negocios
   status: completed
   maintenancefrequency: asNeeded
@@ -77,8 +77,8 @@ distribution:
     url: https://github.com/geografiadascoisas/geointeligencia-aplicada-negocios/releases
     type: WWW:LINK
     rel: download
-    name: (não publicado) — plataforma PUCRS Online
-    description: 'Distribuição: (não publicado) — plataforma PUCRS Online'
+    name: (não distribuído)
+    description: 'Distribuição: (não distribuído)'
     function: download
 dataquality:
   scope:

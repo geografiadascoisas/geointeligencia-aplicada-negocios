@@ -17,7 +17,7 @@ QGIS = Path(os.environ.get("QGIS_PREFIX", r"C:\Program Files\QGIS 3.44.11"))
 
 QP = QGIS / "bin" / "qgis_process-qgis-ltr.bat"
 OGR2OGR = QGIS / "bin" / "ogr2ogr.exe"
-# Banco COMPLETO (com os pontos dos alvarás), disponível para alunos na plataforma PUCRS Online.
+# Banco COMPLETO (com os pontos dos alvarás, gerados pela sua geocodificação da tabela pública).
 ORIGEM = Path(os.environ.get("BANCO_COMPLETO", REPO / "banco_dados" / "bdPortoAlegre_geointeligencia.gpkg"))
 
 SELECAO = {

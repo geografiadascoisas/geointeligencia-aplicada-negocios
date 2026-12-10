@@ -17,7 +17,7 @@ Os mesmos metadados estão gravados dentro dos GeoPackages e aparecem no QGIS em
 | Registro | Conjunto | Acesso |
 |---|---|---|
 | `alvaras_poa_2015_2025_csv` | Alvarás 2015–2025 (tabela bruta) | Público |
-| `alvaras_poa_2015_2025_geocodificados` | Alvarás geocodificados (pontos) | 🔒 Plataforma PUCRS |
+| `alvaras_poa_2015_2025_geocodificados` | Alvarás geocodificados (pontos) | Não distribuído (descreve a geocodificação feita em aula) |
 | `bairros_portoalegre_2016` | Bairros oficiais | Público |
 | `osm_vias_areas_industriais_poa` | Vias, áreas industriais e pontos de aptidão (OSM) | Público (ODbL) |
 | `kpis_bares_restaurantes_bairros` | Ano médio, KPIs, Gi*, Local Moran's I por bairro | Público |
