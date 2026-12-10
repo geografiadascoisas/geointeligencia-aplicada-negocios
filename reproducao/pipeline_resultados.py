@@ -25,7 +25,7 @@ SELECAO = {
     "aula": "\"MEI\" = 0 AND \"ATIVIDADE\" LIKE 'BARES%' OR \"ATIVIDADE\" LIKE 'RESTAURANTE%'",
     "corrigida": "\"MEI\" = 0 AND (\"ATIVIDADE\" LIKE 'BARES%' OR \"ATIVIDADE\" LIKE 'RESTAURANTE%')",
 }
-BASE = ["geocodificado_128fc83fa52d44f2bcc3ee8462204a13", "alvaras_PortoAlegre_2015_2025", "bairros_PortoAlegre_2016",
+BASE = ["alvaras_PortoAlegre_2015_2025", "bairros_PortoAlegre_2016",
         "building_industrial_porto_alegre_rs", "areasIndustriais_PortoAlegre", "pontosAptidaoGalpoesIndustriais",
         "highway_porto_alegre_rs", "vias_PortoAlegre_OSM"]
 

@@ -22,8 +22,18 @@ Antes dos pilares, há o case histórico do **Dr. John Snow** (cólera, Londres,
 
 ## Como usar
 
-1. Instale o **QGIS 3.44 LTR** ou mais recente (https://qgis.org) e os plugins **QuickOSM**, **QNEAT3**, **LFTools**
-   e **Hotspot Analysis** ([repositório](https://github.com/geografiadascoisas/HotSpotAnalysis_Plugin)).
+1. Instale o **QGIS 3.44 LTR** (https://qgis.org), a versão usada em aula, e os plugins:
+   - **QuickOSM**, **QNEAT3** e **LFTools**, pelo repositório oficial (*Complementos → Gerenciar e instalar*);
+   - **Hotspot Analysis**, na **versão usada em aula**: baixe `HotSpotAnalysis_v4.0.0_aula.zip` da página
+     [**Releases**](../../releases) e use *Complementos → Gerenciar e instalar → Instalar a partir do ZIP*. O plugin
+     depende dos pacotes Python `libpysal` e `esda`; se o QGIS não os instalar sozinho, abra o *OSGeo4W Shell*
+     (instalado com o QGIS) e rode `pip install libpysal esda`. Para manter os resultados iguais aos da aula, não
+     atualize esse plugin pelo gerenciador.
+
+   > ⚠️ **Outras versões.** Com outra versão do QGIS ou do Hotspot Analysis (por exemplo, a 4.1, disponível no
+   > repositório oficial como *Hotspot Analysis v3*), podem ocorrer **pequenas variações** em relação à aula, como
+   > nos z-scores do Gi\*, nos valores do Local Moran's I e nos nomes dos campos de saída. Código-fonte e
+   > histórico do plugin: https://github.com/geografiadascoisas/HotSpotAnalysis_Plugin
 2. Clone ou baixe este repositório.
 3. Baixe os arquivos da página [**Releases**](../../releases) e descompacte-os **na raiz do repositório**.
    Cada arquivo já vai para a pasta certa:
@@ -32,6 +42,8 @@ Antes dos pilares, há o case histórico do **Dr. John Snow** (cólera, Londres,
    - `john_snow_1854.zip` → `banco_dados/`: case John Snow;
    - `fonte_dados_abertos.zip` → `fonte_dados/` (shapefile oficial dos bairros) e `pyDownloader_GdC/`
      (CSV bruto dos alvarás).
+
+   (`HotSpotAnalysis_v4.0.0_aula.zip` é o plugin do passo 1: não descompacte, instale pelo QGIS.)
 
    Confira a integridade com `SHA256SUMS.txt`.
 4. Abra os projetos em `projetos/`: `JohnSnow.qgz`, `Pilar01.qgz`, `Pilar02_Inicio.qgz` (ponto de partida do

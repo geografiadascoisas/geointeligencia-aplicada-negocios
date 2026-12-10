@@ -9,5 +9,6 @@ foi usado na animação dos alvarás de funerárias (Pilar 1).
   Instalar a partir do ZIP*.
 - Não acessa a rede nem os dados das camadas; só lê o intervalo temporal do mapa.
 
-Para o **Hotspot Analysis** (Gi* e Local Moran's I), use o repositório oficial:
+O **Hotspot Analysis** (Gi* e Local Moran's I) na versão usada em aula está no Release deste repositório
+(`HotSpotAnalysis_v4.0.0_aula.zip`); veja o passo 1 do README principal. Código-fonte e versões mais novas:
 https://github.com/geografiadascoisas/HotSpotAnalysis_Plugin
