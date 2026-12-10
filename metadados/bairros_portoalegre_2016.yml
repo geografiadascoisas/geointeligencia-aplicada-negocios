@@ -1,0 +1,82 @@
+mcf:
+  version: '2.0'
+metadata:
+  identifier: bairros_portoalegre_2016
+  language: por
+  charset: utf8
+  hierarchylevel: dataset
+  dates:
+    creation: '2026-11-23'
+  dataseturi: https://github.com/geografiadascoisas/geointeligencia-aplicada-negocios/tree/main/metadados/bairros_portoalegre_2016.xml
+spatial:
+  datatype: vector
+  geomtype: surface
+identification:
+  language: por
+  charset: utf8
+  title: Bairros oficiais de Porto Alegre (Lei Complementar 12.112/2016)
+  abstract: Limites dos 94 bairros oficiais de Porto Alegre (128 polígonos), conforme a Lei Complementar nº 12.112/2016,
+    reprojetados para EPSG:10665.
+  dates:
+    creation: '2026-06-10'
+    publication: '2026-11-23'
+  keywords:
+    default:
+      keywords:
+      - limites administrativos
+      - bairros
+      - Porto Alegre
+      keywords_type: theme
+    local:
+      keywords:
+      - PUCRS
+      - Geointeligência Aplicada a Negócios
+      - QGIS
+      keywords_type: place
+  topiccategory:
+  - boundaries
+  extents:
+    spatial:
+    - bbox:
+      - -51.30072
+      - -30.26908
+      - -51.01139
+      - -29.93105
+      crs: 4326
+    temporal:
+    - begin: '2016-01-01'
+      end: '2016-12-31'
+  fees: Gratuito
+  accessconstraints: otherRestrictions
+  rights: 'Dados abertos da Prefeitura de Porto Alegre (dadosabertos.poa.br) — citar a fonte. Acesso: Público.'
+  url: https://github.com/geografiadascoisas/geointeligencia-aplicada-negocios
+  status: completed
+  maintenancefrequency: asNeeded
+contact:
+  pointOfContact:
+    individualname: Abimael Cereda Junior
+    organization: Geografia das Coisas
+    positionname: Professor da disciplina
+    url: https://github.com/geografiadascoisas/geointeligencia-aplicada-negocios
+  distributor:
+    individualname: Abimael Cereda Junior
+    organization: Geografia das Coisas
+    positionname: Professor da disciplina
+    url: https://github.com/geografiadascoisas/geointeligencia-aplicada-negocios
+  originator:
+    organization: Prefeitura Municipal de Porto Alegre
+    url: https://dadosabertos.poa.br
+distribution:
+  github:
+    url: https://github.com/geografiadascoisas/geointeligencia-aplicada-negocios/releases
+    type: WWW:LINK
+    rel: download
+    name: fonte_dados_abertos.zip (shapefile original) e banco_dados_publico.zip
+    description: 'Distribuição: fonte_dados_abertos.zip (shapefile original) e banco_dados_publico.zip'
+    function: download
+dataquality:
+  scope:
+    level: dataset
+  lineage:
+    statement: Shapefile Bairros_LC12112_16 (Prefeitura de Porto Alegre, metadados originais incluídos), importado
+      para GeoPackage e reprojetado para EPSG:10665.

@@ -1,0 +1,85 @@
+mcf:
+  version: '2.0'
+metadata:
+  identifier: alvaras_poa_2015_2025_csv
+  language: por
+  charset: utf8
+  hierarchylevel: dataset
+  dates:
+    creation: '2026-11-23'
+  dataseturi: https://github.com/geografiadascoisas/geointeligencia-aplicada-negocios/tree/main/metadados/alvaras_poa_2015_2025_csv.xml
+spatial:
+  datatype: textTable
+identification:
+  language: por
+  charset: utf8
+  title: Alvarás de Porto Alegre emitidos entre 2015 e 2025 (tabela bruta)
+  abstract: 'Cadastro de alvarás de funcionamento emitidos pela Prefeitura de Porto Alegre entre 01/01/2015 e 31/12/2025
+    (63.370 registros), obtido pela API de dados abertos. Não contém coordenadas: a única informação de localização
+    é o logradouro (sem número) e o bairro.'
+  dates:
+    creation: '2026-06-10'
+    publication: '2026-11-23'
+  keywords:
+    default:
+      keywords:
+      - alvarás
+      - licenciamento
+      - atividades econômicas
+      - Porto Alegre
+      - dados abertos
+      keywords_type: theme
+    local:
+      keywords:
+      - PUCRS
+      - Geointeligência Aplicada a Negócios
+      - QGIS
+      keywords_type: place
+  topiccategory:
+  - economy
+  extents:
+    spatial:
+    - bbox:
+      - -51.30072
+      - -30.26908
+      - -51.01139
+      - -29.93105
+      crs: 4326
+    temporal:
+    - begin: '2015-01-01'
+      end: '2025-12-31'
+  fees: Gratuito
+  accessconstraints: otherRestrictions
+  rights: 'Dados abertos da Prefeitura de Porto Alegre (dadosabertos.poa.br) — citar a fonte. Acesso: Público.'
+  url: https://github.com/geografiadascoisas/geointeligencia-aplicada-negocios
+  status: completed
+  maintenancefrequency: asNeeded
+contact:
+  pointOfContact:
+    individualname: Abimael Cereda Junior
+    organization: Geografia das Coisas
+    positionname: Professor da disciplina
+    url: https://github.com/geografiadascoisas/geointeligencia-aplicada-negocios
+  distributor:
+    individualname: Abimael Cereda Junior
+    organization: Geografia das Coisas
+    positionname: Professor da disciplina
+    url: https://github.com/geografiadascoisas/geointeligencia-aplicada-negocios
+  originator:
+    organization: Prefeitura Municipal de Porto Alegre
+    url: https://dadosabertos.poa.br
+distribution:
+  github:
+    url: https://github.com/geografiadascoisas/geointeligencia-aplicada-negocios/releases
+    type: WWW:LINK
+    rel: download
+    name: fonte_dados_abertos.zip → pyDownloader_GdC/alvaras_poa_2015_2025.csv
+    description: 'Distribuição: fonte_dados_abertos.zip → pyDownloader_GdC/alvaras_poa_2015_2025.csv'
+    function: download
+dataquality:
+  scope:
+    level: dataset
+  lineage:
+    statement: Download pela API CKAN de dadosabertos.poa.br (datastore_search_sql) com o script pyDownloader_GdC/py.Download-Alvaras_PortoAlegreRS_v1.py,
+      filtrando data de emissão entre 2015-01-01 e 2025-12-31. Campos conforme o dicionário de dados oficial do
+      conjunto.

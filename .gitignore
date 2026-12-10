@@ -1,0 +1,32 @@
+# Dados: distribuídos pelo Release (limite de 100 MB por arquivo no GitHub)
+banco_dados/*
+!banco_dados/README.md
+fonte_dados/*
+!fonte_dados/README.md
+*.gpkg
+*.gpkg-shm
+*.gpkg-wal
+*.tif
+*.geojson
+*.zip
+pyDownloader_GdC/*.csv
+pyDownloader_GdC/*.xlsx
+
+# Segredos e arquivos locais
+.env
+.env.*
+!.env.example
+*.log
+logs/
+__pycache__/
+*.pyc
+.venv/
+.claude/
+*.qgs~
+*.qgz~
+*_attachments.zip
+
+# Saídas temporárias
+data/uploads/
+data/output/
+data/cache/

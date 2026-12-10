@@ -1,0 +1,90 @@
+mcf:
+  version: '2.0'
+metadata:
+  identifier: kpis_bares_restaurantes_bairros
+  language: por
+  charset: utf8
+  hierarchylevel: dataset
+  dates:
+    creation: '2026-11-23'
+  dataseturi: https://github.com/geografiadascoisas/geointeligencia-aplicada-negocios/tree/main/metadados/kpis_bares_restaurantes_bairros.xml
+spatial:
+  datatype: vector
+  geomtype: surface
+identification:
+  language: por
+  charset: utf8
+  title: Indicadores de dinamismo de bares e restaurantes por bairro (2015–2025)
+  abstract: 'Indicadores por bairro calculados a partir dos alvarás de bares e restaurantes não MEI: ano médio de
+    emissão, total 2015–2025, contagens pré (≤2019) e pós-Covid (≥2020), KPI de crescimento qualitativo, KPI log
+    (índice de aceleração relativa controlada) e estatísticas LISA (Getis-Ord Gi* e Local Moran''s I). Seleção de
+    bares e restaurantes: "MEI" = 0 AND ("ATIVIDADE" LIKE ''BARES%'' OR "ATIVIDADE" LIKE ''RESTAURANTE%'') — 1.542
+    alvarás (versão corrigida; ver NOTA_CORRECAO.md).'
+  dates:
+    creation: '2026-06-10'
+    publication: '2026-11-23'
+  keywords:
+    default:
+      keywords:
+      - geointeligência
+      - geomarketing
+      - KPI
+      - Getis-Ord Gi*
+      - Local Moran's I
+      - bares e restaurantes
+      keywords_type: theme
+    local:
+      keywords:
+      - PUCRS
+      - Geointeligência Aplicada a Negócios
+      - QGIS
+      keywords_type: place
+  topiccategory:
+  - economy
+  - planningCadastre
+  extents:
+    spatial:
+    - bbox:
+      - -51.30072
+      - -30.26908
+      - -51.01139
+      - -29.93105
+      crs: 4326
+    temporal:
+    - begin: '2015-01-01'
+      end: '2025-12-31'
+  fees: Gratuito
+  accessconstraints: otherRestrictions
+  rights: 'CC BY 4.0 (derivado de dados abertos da Prefeitura de Porto Alegre). Acesso: Público (resultados agregados
+    por bairro, sem coordenadas dos alvarás).'
+  url: https://github.com/geografiadascoisas/geointeligencia-aplicada-negocios
+  status: completed
+  maintenancefrequency: asNeeded
+contact:
+  pointOfContact:
+    individualname: Abimael Cereda Junior
+    organization: Geografia das Coisas
+    positionname: Professor da disciplina
+    url: https://github.com/geografiadascoisas/geointeligencia-aplicada-negocios
+  distributor:
+    individualname: Abimael Cereda Junior
+    organization: Geografia das Coisas
+    positionname: Professor da disciplina
+    url: https://github.com/geografiadascoisas/geointeligencia-aplicada-negocios
+distribution:
+  github:
+    url: https://github.com/geografiadascoisas/geointeligencia-aplicada-negocios/releases
+    type: WWW:LINK
+    rel: download
+    name: banco_dados_publico.zip
+    description: 'Distribuição: banco_dados_publico.zip'
+    function: download
+dataquality:
+  scope:
+    level: dataset
+  lineage:
+    statement: 'QGIS 3.44 (qgis_process): extract by expression (seleção corrigida); campo ANO_ALVARA = to_int(left(DATA_EMISSAO_ALVARA,4));
+      join attributes by location (summary, média) + round; count points in polygon (total, ≤2019, ≥2020); KPI_CRESCIMENTO
+      (CASE) e KPI_CRESCIMENTO_LOG = ln((P2+1)/(P1+1))·ln(P2+1); plugin Hotspot Analysis v4: Gi* e Local Moran''s
+      I, contiguidade queen, pesos binários, 999 permutações, p unicaudal (Gi* com padronização por linha; Moran
+      sem). Ver reproducao/pipeline_resultados.py.'

@@ -1,0 +1,63 @@
+{
+    "author": "Abimael Cereda Junior",
+    "exported_at": "2026-11-23T12:00:00",
+    "expressions": [
+        {
+            "name": "funerárias",
+            "type": "expression",
+            "expression": "\"ATIVIDADE\" = 'FUNERARIA' OR 'FUNERARIA COM LABORATORIO DE TANATOPRAXIA( SOMATOCONSERVACAO )'",
+            "group": "user",
+            "description": "<p><b>Filtro</b>: Funerárias (como feito em aula)</p>"
+        },
+        {
+            "name": "bares_e_restaurantes_que_não_são_mei",
+            "type": "expression",
+            "expression": "\"MEI\" = 0 AND (\"ATIVIDADE\" LIKE 'BARES%' OR \"ATIVIDADE\" LIKE 'RESTAURANTE%')",
+            "group": "user",
+            "description": "<p><b>Seleção</b>: Bares e restaurantes que não são MEI  (versão corrigida, ver NOTA_CORRECAO.md)</p>"
+        },
+        {
+            "name": "ano_alvara",
+            "type": "expression",
+            "expression": "to_int(left(\"DATA_EMISSAO_ALVARA\", 4))",
+            "group": "user",
+            "description": "<p><b>Calculadora de campos</b>: ANO_ALVARA  (tipo: número inteiro)</p>"
+        },
+        {
+            "name": "arredondar_o_ano_médio_por_bairro",
+            "type": "expression",
+            "expression": "round(\"ANO_ALVARA_mean\")",
+            "group": "user",
+            "description": "<p><b>Calculadora de campos</b>: arredondar o ano médio por bairro  (atualizar o campo ANO_ALVARA_mean)</p>"
+        },
+        {
+            "name": "período_1",
+            "type": "expression",
+            "expression": "\"ANO_ALVARA\" <= 2019",
+            "group": "user",
+            "description": "<p><b>Extrair por expressão</b>: Período 1 — pré-Covid (P1)</p>"
+        },
+        {
+            "name": "período_2",
+            "type": "expression",
+            "expression": "\"ANO_ALVARA\" >= 2020",
+            "group": "user",
+            "description": "<p><b>Extrair por expressão</b>: Período 2 — pós-Covid (P2)</p>"
+        },
+        {
+            "name": "kpi_crescimento",
+            "type": "expression",
+            "expression": "CASE\n  WHEN \"BARESRESTAURANTES_2019\" = 0 AND \"BARESRESTAURANTES_2020\" >= 10 THEN 'Emergente forte'\n  WHEN \"BARESRESTAURANTES_2019\" = 0 AND \"BARESRESTAURANTES_2020\" BETWEEN 3 AND 9 THEN 'Emergente moderado'\n  WHEN \"BARESRESTAURANTES_2019\" = 0 AND \"BARESRESTAURANTES_2020\" BETWEEN 1 AND 2 THEN 'Emergente fraco'\n  WHEN \"BARESRESTAURANTES_2019\" > 0 AND \"BARESRESTAURANTES_2020\" > \"BARESRESTAURANTES_2019\" THEN 'Consolidado em expansão'\n  WHEN \"BARESRESTAURANTES_2019\" > 0 AND \"BARESRESTAURANTES_2020\" = \"BARESRESTAURANTES_2019\" THEN 'Estável'\n  WHEN \"BARESRESTAURANTES_2019\" > 0 AND \"BARESRESTAURANTES_2020\" < \"BARESRESTAURANTES_2019\" THEN 'Em retração'\n  WHEN \"BARESRESTAURANTES_2019\" = 0 AND \"BARESRESTAURANTES_2020\" = 0 THEN 'Sem dinamismo observado'\n  ELSE 'Verificar'\nEND",
+            "group": "user",
+            "description": "<p><b>Calculadora de campos</b>: KPI_CRESCIMENTO  (tipo: texto)</p>"
+        },
+        {
+            "name": "kpi_crescimento_log",
+            "type": "expression",
+            "expression": "ln((\"BARESRESTAURANTES_2020\" + 1.0) / (\"BARESRESTAURANTES_2019\" + 1.0)) * ln(\"BARESRESTAURANTES_2020\" + 1.0)",
+            "group": "user",
+            "description": "<p><b>Calculadora de campos</b>: KPI_CRESCIMENTO_LOG — índice de aceleração relativa controlada  (tipo: decimal)</p>"
+        }
+    ],
+    "qgis_version": "3.44.11-Solothurn"
+}

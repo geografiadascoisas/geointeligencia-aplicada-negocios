@@ -1,0 +1,90 @@
+mcf:
+  version: '2.0'
+metadata:
+  identifier: custo_deslocamento_galpoes
+  language: por
+  charset: utf8
+  hierarchylevel: dataset
+  dates:
+    creation: '2026-11-23'
+  dataseturi: https://github.com/geografiadascoisas/geointeligencia-aplicada-negocios/tree/main/metadados/custo_deslocamento_galpoes.xml
+spatial:
+  datatype: vector
+  geomtype: point
+identification:
+  language: por
+  charset: utf8
+  title: Custo de deslocamento de galpões industriais até bares e restaurantes (Porto Alegre)
+  abstract: 'Custo total de deslocamento pela rede viária de cada um dos 200 pontos de aptidão (galpões industriais)
+    até os 1.542 bares e restaurantes, e superfície contínua de custo interpolada por IDW (pixel de 50 m). Melhor
+    galpão: ID 119 (7.546 km acumulados); pior: ID 14 (38.638 km). Seleção de bares e restaurantes: "MEI" = 0 AND
+    ("ATIVIDADE" LIKE ''BARES%'' OR "ATIVIDADE" LIKE ''RESTAURANTE%'') — 1.542 alvarás (versão corrigida; ver NOTA_CORRECAO.md).'
+  dates:
+    creation: '2026-06-10'
+    publication: '2026-11-23'
+  keywords:
+    default:
+      keywords:
+      - matriz OD
+      - rede viária
+      - logística
+      - IDW
+      - localização ótima
+      keywords_type: theme
+    local:
+      keywords:
+      - PUCRS
+      - Geointeligência Aplicada a Negócios
+      - QGIS
+      keywords_type: place
+  topiccategory:
+  - transportation
+  - economy
+  extents:
+    spatial:
+    - bbox:
+      - -51.30072
+      - -30.26908
+      - -51.01139
+      - -29.93105
+      crs: 4326
+    temporal:
+    - begin: '2015-01-01'
+      end: '2025-12-31'
+  fees: Gratuito
+  accessconstraints: otherRestrictions
+  rights: 'CC BY 4.0 / derivado de Open Database License (ODbL) 1.0 — © colaboradores do OpenStreetMap. Acesso:
+    Público.'
+  url: https://github.com/geografiadascoisas/geointeligencia-aplicada-negocios
+  status: completed
+  maintenancefrequency: asNeeded
+contact:
+  pointOfContact:
+    individualname: Abimael Cereda Junior
+    organization: Geografia das Coisas
+    positionname: Professor da disciplina
+    url: https://github.com/geografiadascoisas/geointeligencia-aplicada-negocios
+  distributor:
+    individualname: Abimael Cereda Junior
+    organization: Geografia das Coisas
+    positionname: Professor da disciplina
+    url: https://github.com/geografiadascoisas/geointeligencia-aplicada-negocios
+  originator:
+    organization: Colaboradores do OpenStreetMap
+    url: https://www.openstreetmap.org/copyright
+distribution:
+  github:
+    url: https://github.com/geografiadascoisas/geointeligencia-aplicada-negocios/releases
+    type: WWW:LINK
+    rel: download
+    name: banco_dados_publico.zip (camadas + idw_custo_deslocamento_galpoes.tif)
+    description: 'Distribuição: banco_dados_publico.zip (camadas + idw_custo_deslocamento_galpoes.tif)'
+    function: download
+dataquality:
+  scope:
+    level: dataset
+  lineage:
+    statement: 'Plugin QNEAT3 (OD Matrix from Layers as Lines, m:n): caminho mais curto, custo planar, velocidade
+      padrão 5, mão dupla; statisticsbycategories por origin_id (total_cost, m); join com os pontos de aptidão;
+      qgis:idwinterpolation sobre o campo sum, coeficiente 2, pixel 50 m. A matriz OD completa (308.200 rotas, >1
+      GB) não é distribuída.'

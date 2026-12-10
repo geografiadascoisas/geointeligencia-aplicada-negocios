@@ -1,0 +1,53 @@
+# WebGIS do Pilar 4: PostGIS + GeoServer + MapStore
+# Uso:  docker compose up -d      (na pasta deste arquivo)
+#
+#   PostGIS    localhost:5432   banco "gis", usuário "postgres", senha "senha_segura"
+#   GeoServer  http://localhost:8080/geoserver   (admin / geoserver)
+#   MapStore   http://localhost:8081/mapstore    (admin / admin)
+#
+# As credenciais são as mesmas do projeto Pilar04.qgz. São só para uso local e didático:
+# não exponha estes serviços na internet com essas senhas.
+
+services:
+  postgis:
+    image: postgis/postgis:15-3.4
+    container_name: pucrs_postgis
+    environment:
+      POSTGRES_DB: gis
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: senha_segura
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgis_data:/var/lib/postgresql/data
+    restart: unless-stopped
+
+  geoserver:
+    image: docker.osgeo.org/geoserver:2.26.2
+    container_name: pucrs_geoserver
+    environment:
+      SKIP_DEMO_DATA: "true"
+      CORS_ENABLED: "true"
+    ports:
+      - "8080:8080"
+    volumes:
+      - geoserver_data:/opt/geoserver_data
+    depends_on:
+      - postgis
+    restart: unless-stopped
+
+  mapstore:
+    image: geosolutionsit/mapstore2:latest
+    container_name: pucrs_mapstore
+    ports:
+      - "8081:8080"
+    volumes:
+      - mapstore_data:/usr/local/tomcat/datadir
+    depends_on:
+      - geoserver
+    restart: unless-stopped
+
+volumes:
+  postgis_data:
+  geoserver_data:
+  mapstore_data:

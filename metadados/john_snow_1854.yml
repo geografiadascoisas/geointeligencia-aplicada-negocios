@@ -1,0 +1,92 @@
+mcf:
+  version: '2.0'
+metadata:
+  identifier: john_snow_1854
+  language: por
+  charset: utf8
+  hierarchylevel: dataset
+  dates:
+    creation: '2026-11-23'
+  dataseturi: https://github.com/geografiadascoisas/geointeligencia-aplicada-negocios/tree/main/metadados/john_snow_1854.xml
+spatial:
+  datatype: vector
+  geomtype: point
+identification:
+  language: por
+  charset: utf8
+  title: Case Dr. John Snow — mortes por cólera e bombas d'água, Londres 1854
+  abstract: 'Locais de mortes por cólera (250 pontos, com número de mortes) e 8 bombas d''água do surto de Broad
+    Street (Soho, Londres, 1854), com resultados de estatística espacial: feição central, centro médio, centro mediano,
+    distância padrão, elipses de confiança (68% e 99%), heatmap (kernel) e matriz de distância mortes × bombas.'
+  dates:
+    creation: '2026-06-10'
+    publication: '2026-11-23'
+  keywords:
+    default:
+      keywords:
+      - John Snow
+      - cólera
+      - epidemiologia espacial
+      - estatística espacial
+      - história do geoprocessamento
+      keywords_type: theme
+    local:
+      keywords:
+      - PUCRS
+      - Geointeligência Aplicada a Negócios
+      - QGIS
+      keywords_type: place
+  topiccategory:
+  - health
+  extents:
+    spatial:
+    - bbox:
+      - -0.14011
+      - 51.51158
+      - -0.1329
+      - 51.51567
+      crs: 4326
+    temporal:
+    - begin: '1854-08-31'
+      end: '1854-09-30'
+  fees: Gratuito
+  accessconstraints: otherRestrictions
+  rights: 'Localizações derivadas da digitalização de Robin Wilson (2011) do mapa de John Snow (1854, domínio público),
+    reuso com crédito; coordenadas geocodificadas via Nominatim — Open Database License (ODbL) 1.0 — © colaboradores
+    do OpenStreetMap. Acesso: Público.'
+  url: https://github.com/geografiadascoisas/geointeligencia-aplicada-negocios
+  status: completed
+  maintenancefrequency: asNeeded
+contact:
+  pointOfContact:
+    individualname: Abimael Cereda Junior
+    organization: Geografia das Coisas
+    positionname: Professor da disciplina
+    url: https://github.com/geografiadascoisas/geointeligencia-aplicada-negocios
+  distributor:
+    individualname: Abimael Cereda Junior
+    organization: Geografia das Coisas
+    positionname: Professor da disciplina
+    url: https://github.com/geografiadascoisas/geointeligencia-aplicada-negocios
+  originator:
+    individualname: Robin Wilson
+    url: https://johnsnow.rtwilson.com
+  originator2:
+    organization: Colaboradores do OpenStreetMap
+    url: https://www.openstreetmap.org/copyright
+distribution:
+  github:
+    url: https://github.com/geografiadascoisas/geointeligencia-aplicada-negocios/releases
+    type: WWW:LINK
+    rel: download
+    name: john_snow_1854.zip
+    description: 'Distribuição: john_snow_1854.zip'
+    function: download
+dataquality:
+  scope:
+    level: dataset
+  lineage:
+    statement: Pontos da digitalização de Robin Wilson (johnsnow.rtwilson.com) convertidos em tabela de endereços
+      modernos e geocodificados novamente com Nominatim (OSM) para o exercício de geocodificação (mediana de 6 m
+      em relação aos pontos originais; soma de 469 mortes contra 489 no original). Resultados gerados com os modelos
+      models/estatistica_espacial.model3 (LFTools + heatmap kernel, raio 50, peso numero_mortes) e models/distance_matrix_v1.model3.

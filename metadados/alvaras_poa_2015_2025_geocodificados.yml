@@ -1,0 +1,88 @@
+mcf:
+  version: '2.0'
+metadata:
+  identifier: alvaras_poa_2015_2025_geocodificados
+  language: por
+  charset: utf8
+  hierarchylevel: dataset
+  dates:
+    creation: '2026-11-23'
+  dataseturi: https://github.com/geografiadascoisas/geointeligencia-aplicada-negocios/tree/main/metadados/alvaras_poa_2015_2025_geocodificados.xml
+spatial:
+  datatype: vector
+  geomtype: point
+identification:
+  language: por
+  charset: utf8
+  title: Alvarás de Porto Alegre 2015–2025 geocodificados (pontos)
+  abstract: 'Os 63.370 alvarás da tabela bruta com coordenadas obtidas por geocodificação (logradouro + bairro +
+    Porto Alegre/RS), reprojetados para o sistema oficial de Porto Alegre (EPSG:10665). Inclui o subconjunto de
+    1.542 bares e restaurantes não MEI usado nos Pilares 2 e 3. Seleção de bares e restaurantes: "MEI" = 0 AND ("ATIVIDADE"
+    LIKE ''BARES%'' OR "ATIVIDADE" LIKE ''RESTAURANTE%'') — 1.542 alvarás (versão corrigida; ver NOTA_CORRECAO.md).'
+  dates:
+    creation: '2026-06-10'
+    publication: '2026-11-23'
+  keywords:
+    default:
+      keywords:
+      - alvarás
+      - geocodificação
+      - bares e restaurantes
+      - Porto Alegre
+      keywords_type: theme
+    local:
+      keywords:
+      - PUCRS
+      - Geointeligência Aplicada a Negócios
+      - QGIS
+      keywords_type: place
+  topiccategory:
+  - economy
+  - location
+  extents:
+    spatial:
+    - bbox:
+      - -51.30072
+      - -30.26908
+      - -51.01139
+      - -29.93105
+      crs: 4326
+    temporal:
+    - begin: '2015-01-01'
+      end: '2025-12-31'
+  fees: Gratuito
+  accessconstraints: otherRestrictions
+  rights: 'Acesso restrito: coordenadas obtidas pelo Google Maps Platform, cujos termos de uso restringem o armazenamento
+    e a redistribuição dos resultados.. Acesso: Restrito — disponível apenas para alunos matriculados, na plataforma
+    PUCRS Online.'
+  url: https://github.com/geografiadascoisas/geointeligencia-aplicada-negocios
+  status: completed
+  maintenancefrequency: asNeeded
+contact:
+  pointOfContact:
+    individualname: Abimael Cereda Junior
+    organization: Geografia das Coisas
+    positionname: Professor da disciplina
+    url: https://github.com/geografiadascoisas/geointeligencia-aplicada-negocios
+  distributor:
+    individualname: Abimael Cereda Junior
+    organization: Geografia das Coisas
+    positionname: Professor da disciplina
+    url: https://github.com/geografiadascoisas/geointeligencia-aplicada-negocios
+  originator:
+    organization: Prefeitura Municipal de Porto Alegre
+    url: https://dadosabertos.poa.br
+distribution:
+  github:
+    url: https://github.com/geografiadascoisas/geointeligencia-aplicada-negocios/releases
+    type: WWW:LINK
+    rel: download
+    name: (não publicado) — plataforma PUCRS Online
+    description: 'Distribuição: (não publicado) — plataforma PUCRS Online'
+    function: download
+dataquality:
+  scope:
+    level: dataset
+  lineage:
+    statement: Geocodificação da tabela bruta (63.370 endereços sem número) com serviço Google Maps Platform, exportação
+      em GeoJSON (EPSG:4326) e reprojeção para EPSG:10665 (Reproject Layer, QGIS).

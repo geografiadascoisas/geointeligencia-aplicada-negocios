@@ -1,0 +1,11 @@
+* text=auto
+*.qgz binary
+*.png binary
+*.model3 text eol=lf
+*.qml text eol=lf
+*.sld text eol=lf
+*.qqf text eol=lf
+*.xml text eol=lf
+*.yml text eol=lf
+*.py text eol=lf
+*.md text eol=lf

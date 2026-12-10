@@ -1,0 +1,13 @@
+[general]
+name=Temporal HUD
+qgisMinimumVersion=4.0
+qgisMaximumVersion=4.99
+description=Temporal heads-up display overlay for QGIS temporal animations.
+version=0.0.8
+author=Geografia das Coisas / Abimael Cereda Junior
+email=86194340+geografiadascoisas@users.noreply.github.com
+about=Displays a configurable temporal overlay on the QGIS map canvas, including year and semester labels.
+category=Plugins
+icon=
+experimental=True
+deprecated=False

@@ -1,0 +1,54 @@
+EXPRESSÕES USADAS NA DISCIPLINA — Geointeligência Aplicada a Negócios (PUCRS)
+Copie e cole no QGIS (Calculadora de Campos / Selecionar por expressão / Filtro).
+Os mesmos itens estão em expressoes_aula.json, que pode ser importado no Construtor de
+Expressões do QGIS (aba "Expressões do usuário" > Importar).
+
+======================================================================
+PILAR 1 — Leitura do território
+======================================================================
+
+[Filtro] Funerárias (como feito em aula)
+"ATIVIDADE" = 'FUNERARIA' OR 'FUNERARIA COM LABORATORIO DE TANATOPRAXIA( SOMATOCONSERVACAO )'
+
+  Observação: do jeito que está escrito, só a primeira condição funciona (o segundo texto
+  está "solto", sem "ATIVIDADE" =). Resultado: 14 alvarás, só 'FUNERARIA'.
+  Para incluir também os laboratórios de tanatopraxia (24 alvarás), use:
+  "ATIVIDADE" IN ('FUNERARIA', 'FUNERARIA COM LABORATORIO DE TANATOPRAXIA( SOMATOCONSERVACAO )')
+
+======================================================================
+PILAR 2 — Análise do território
+======================================================================
+
+[Seleção] Bares e restaurantes que não são MEI  (versão corrigida, ver NOTA_CORRECAO.md)
+"MEI" = 0 AND ("ATIVIDADE" LIKE 'BARES%' OR "ATIVIDADE" LIKE 'RESTAURANTE%')
+
+[Calculadora de campos] ANO_ALVARA  (tipo: número inteiro)
+to_int(left("DATA_EMISSAO_ALVARA", 4))
+
+[Calculadora de campos] arredondar o ano médio por bairro  (atualizar o campo ANO_ALVARA_mean)
+round("ANO_ALVARA_mean")
+
+[Extrair por expressão] Período 1 — pré-Covid (P1)
+"ANO_ALVARA" <= 2019
+
+[Extrair por expressão] Período 2 — pós-Covid (P2)
+"ANO_ALVARA" >= 2020
+
+[Calculadora de campos] KPI_CRESCIMENTO  (tipo: texto)
+CASE
+  WHEN "BARESRESTAURANTES_2019" = 0 AND "BARESRESTAURANTES_2020" >= 10 THEN 'Emergente forte'
+  WHEN "BARESRESTAURANTES_2019" = 0 AND "BARESRESTAURANTES_2020" BETWEEN 3 AND 9 THEN 'Emergente moderado'
+  WHEN "BARESRESTAURANTES_2019" = 0 AND "BARESRESTAURANTES_2020" BETWEEN 1 AND 2 THEN 'Emergente fraco'
+  WHEN "BARESRESTAURANTES_2019" > 0 AND "BARESRESTAURANTES_2020" > "BARESRESTAURANTES_2019" THEN 'Consolidado em expansão'
+  WHEN "BARESRESTAURANTES_2019" > 0 AND "BARESRESTAURANTES_2020" = "BARESRESTAURANTES_2019" THEN 'Estável'
+  WHEN "BARESRESTAURANTES_2019" > 0 AND "BARESRESTAURANTES_2020" < "BARESRESTAURANTES_2019" THEN 'Em retração'
+  WHEN "BARESRESTAURANTES_2019" = 0 AND "BARESRESTAURANTES_2020" = 0 THEN 'Sem dinamismo observado'
+  ELSE 'Verificar'
+END
+
+[Calculadora de campos] KPI_CRESCIMENTO_LOG — índice de aceleração relativa controlada  (tipo: decimal)
+ln(("BARESRESTAURANTES_2020" + 1.0) / ("BARESRESTAURANTES_2019" + 1.0)) * ln("BARESRESTAURANTES_2020" + 1.0)
+
+  Leitura: razão logarítmica entre os períodos (o +1 permite calcular quando 2019 = 0),
+  ponderada pelo volume pós-2020, para que bairros com 0 → 1 alvará não pareçam
+  "explodir" (armadilha das taxas percentuais).

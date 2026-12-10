@@ -1,0 +1,1 @@
+<Query>"ATIVIDADE" LIKE 'CLINICA MEDICA%' AND "MEI" = 0</Query>

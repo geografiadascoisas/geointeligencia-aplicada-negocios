@@ -1,0 +1,87 @@
+mcf:
+  version: '2.0'
+metadata:
+  identifier: osm_vias_areas_industriais_poa
+  language: por
+  charset: utf8
+  hierarchylevel: dataset
+  dates:
+    creation: '2026-11-23'
+  dataseturi: https://github.com/geografiadascoisas/geointeligencia-aplicada-negocios/tree/main/metadados/osm_vias_areas_industriais_poa.xml
+spatial:
+  datatype: vector
+  geomtype: curve
+identification:
+  language: por
+  charset: utf8
+  title: Vias e áreas industriais de Porto Alegre (OpenStreetMap)
+  abstract: Rede viária (39.521 linhas, highway=*) e prédios industriais (200 polígonos, building=industrial) de
+    Porto Alegre extraídos do OpenStreetMap, com os 200 centroides usados como pontos de aptidão para galpões no
+    exercício de logística do Pilar 3.
+  dates:
+    creation: '2026-06-10'
+    publication: '2026-11-23'
+  keywords:
+    default:
+      keywords:
+      - OpenStreetMap
+      - rede viária
+      - áreas industriais
+      - logística
+      - Porto Alegre
+      keywords_type: theme
+    local:
+      keywords:
+      - PUCRS
+      - Geointeligência Aplicada a Negócios
+      - QGIS
+      keywords_type: place
+  topiccategory:
+  - transportation
+  - structure
+  extents:
+    spatial:
+    - bbox:
+      - -51.30072
+      - -30.26908
+      - -51.01139
+      - -29.93105
+      crs: 4326
+    temporal:
+    - begin: '2026-06-09'
+      end: '2026-06-10'
+  fees: Gratuito
+  accessconstraints: otherRestrictions
+  rights: 'Open Database License (ODbL) 1.0 — © colaboradores do OpenStreetMap. Acesso: Público.'
+  url: https://github.com/geografiadascoisas/geointeligencia-aplicada-negocios
+  status: completed
+  maintenancefrequency: asNeeded
+contact:
+  pointOfContact:
+    individualname: Abimael Cereda Junior
+    organization: Geografia das Coisas
+    positionname: Professor da disciplina
+    url: https://github.com/geografiadascoisas/geointeligencia-aplicada-negocios
+  distributor:
+    individualname: Abimael Cereda Junior
+    organization: Geografia das Coisas
+    positionname: Professor da disciplina
+    url: https://github.com/geografiadascoisas/geointeligencia-aplicada-negocios
+  originator:
+    organization: Colaboradores do OpenStreetMap
+    url: https://www.openstreetmap.org/copyright
+distribution:
+  github:
+    url: https://github.com/geografiadascoisas/geointeligencia-aplicada-negocios/releases
+    type: WWW:LINK
+    rel: download
+    name: banco_dados_publico.zip
+    description: 'Distribuição: banco_dados_publico.zip'
+    function: download
+dataquality:
+  scope:
+    level: dataset
+  lineage:
+    statement: 'Download com o plugin QuickOSM (Overpass API) em 09–10/06/2026: building=industrial (polígonos)
+      e highway (linhas) em Porto Alegre, RS. Reprojeção para EPSG:10665 e centroides (native:centroids) das áreas
+      industriais. As camadas originais em EPSG:4326 também estão no banco.'

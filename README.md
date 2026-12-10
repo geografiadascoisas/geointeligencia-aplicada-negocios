@@ -1,0 +1,97 @@
+# Geointeligência Aplicada a Negócios
+
+Material de apoio da disciplina **Geointeligência Aplicada a Negócios**, do MBA em Tecnologia para Negócios:
+AI, Data Science e Big Data (PUCRS Online), com o **Prof. Dr. Abimael Cereda Junior** ([Geografia das Coisas](https://github.com/geografiadascoisas)).
+
+O repositório reúne o **método** (projetos QGIS, modelos, estilos, consultas, expressões e scripts) e os
+**dados abertos** usados em um estudo de caso completo sobre Porto Alegre/RS, organizado num *pipeline* de
+geointeligência em quatro pilares:
+
+| Pilar | Pergunta | Exercício |
+|---|---|---|
+| 1. Leitura do território | O que está acontecendo? | Alvarás de Porto Alegre 2015–2025, geocodificação, GeoPackage, EPSG:10665, filtro e animação temporal |
+| 2. Análise do território | Por que está acontecendo? | Bares e restaurantes: ano médio, KPIs de crescimento pré/pós-Covid, Getis-Ord Gi*, Local Moran's I |
+| 3. Articulação do território | Como operacionalizar? | OpenStreetMap (QuickOSM), matriz OD pela rede viária (QNEAT3), localização ótima de um centro de distribuição, IDW |
+| 4. Orientação na decisão | Qual decisão gera mais valor? | PostGIS + GeoServer + MapStore: mapa web, dashboard e story map |
+
+Antes dos pilares, há o case histórico do **Dr. John Snow** (cólera, Londres, 1854), com estatística espacial.
+
+> 🔒 **Parte do material é exclusiva para alunos matriculados.** Os pontos dos alvarás geocodificados, o
+> geocodificador usado em aula, as gravações e os slides estão na plataforma **PUCRS Online**, na disciplina
+> *Geointeligência Aplicada a Negócios*. Os alunos devem baixar o pacote completo pela plataforma. Quem não é
+> aluno pode reproduzir tudo geocodificando a tabela pública de alvarás com a ferramenta que preferir
+> ([opções](docs/opcoes_de_geocodificacao.md)).
+
+## Como usar
+
+1. Instale o **QGIS 3.44 LTR** ou mais recente (https://qgis.org) e os plugins **QuickOSM**, **QNEAT3**, **LFTools**
+   e **Hotspot Analysis** ([repositório](https://github.com/geografiadascoisas/HotSpotAnalysis_Plugin)).
+2. Clone ou baixe este repositório.
+3. Baixe os arquivos da página [**Releases**](../../releases) e descompacte-os **na raiz do repositório**.
+   Eles preenchem `banco_dados/` e `fonte_dados/`:
+   - `banco_dados_publico.zip`: bairros, OSM e resultados agregados (KPIs, Gi*, Moran, custo, IDW);
+   - `john_snow_1854.zip`: case John Snow;
+   - `fonte_dados_abertos.zip`: shapefile oficial dos bairros e CSV bruto dos alvarás.
+
+   Confira a integridade com `SHA256SUMS.txt`.
+4. Abra os projetos em `projetos/`: `JohnSnow.qgz`, `Pilar01.qgz` … `Pilar04.qgz`.
+
+Os projetos usam caminhos relativos (`../banco_dados/...`), então **não altere a estrutura de pastas**. Com o
+banco público, as camadas de pontos dos alvarás aparecem como indisponíveis; elas vêm do pacote completo
+(🔒 plataforma) ou da sua própria geocodificação.
+
+## Estrutura
+
+```
+projetos/            projetos QGIS de cada etapa
+symbology/           estilos (.qml / .sld)
+models/              modelos do Model Designer (estatística espacial, matriz de distância)
+querys/              consultas salvas (.qqf)
+expressoes/          expressões da aula (.txt para copiar, .json para importar no QGIS)
+pyDownloader_GdC/    download dos alvarás pela API de dados abertos + análise exploratória
+plugins/             Temporal HUD (rótulo de ano/semestre em animações; requer QGIS 4)
+reproducao/          scripts que regeneram os resultados com qgis_process
+webgis/              docker-compose do Pilar 4 (PostGIS + GeoServer + MapStore)
+metadados/           metadados ISO 19115 (YAML de origem + XML ISO 19139)
+docs/                dicionário de dados e opções de geocodificação
+banco_dados/  fonte_dados/   preenchidas pelos arquivos do Release
+```
+
+## Por que o geocodificador da disciplina não está aqui?
+
+A ferramenta usada nas aulas foi desenvolvida para uso local e controlado. Ela ainda não tem os mecanismos de
+segurança e privacidade necessários para distribuição pública, como autenticação, proteção das chaves de API,
+limites de upload e tratamento de dados pessoais (LGPD). Também mantém um cache de resultados de serviços cujos
+termos restringem esse armazenamento. Por isso ela está disponível **apenas para alunos matriculados, na
+plataforma PUCRS Online**. Para geocodificar por conta própria, veja
+[`docs/opcoes_de_geocodificacao.md`](docs/opcoes_de_geocodificacao.md).
+
+## Correção em relação às aulas gravadas
+
+A seleção de bares e restaurantes foi corrigida: faltavam parênteses na expressão. Por isso, os números deste
+material (1.542 alvarás) diferem levemente dos do vídeo (1.558). As conclusões não mudam. Veja
+[`NOTA_CORRECAO.md`](NOTA_CORRECAO.md).
+
+## Dados, metadados e licenças
+
+- **Metadados** ISO 19115 (XML ISO 19139) de cada conjunto de dados estão em [`metadados/`](metadados/). Os
+  mesmos metadados estão gravados dentro dos GeoPackages e aparecem em *Propriedades → Metadados* no QGIS.
+- **Dicionário de dados**: [`docs/dicionario_de_dados.md`](docs/dicionario_de_dados.md).
+- **Fontes e licenças de cada dado**: [`DATA_LICENSES.md`](DATA_LICENSES.md). Em resumo: dados abertos da
+  Prefeitura de Porto Alegre; OpenStreetMap (ODbL); case John Snow a partir da digitalização de Robin Wilson.
+- **Código** (scripts, plugin, modelos, estilos): licença MIT ([`LICENSE`](LICENSE)).
+- **Textos e resultados** produzidos para a disciplina: CC BY 4.0.
+
+## Leituras de apoio
+
+- Câmara, G.; Monteiro, A. M.; Fucks, S. D.; Carvalho, M. S. *Análise Espacial e Geoprocessamento* (cap. 1 de
+  *Análise Espacial de Dados Geográficos*, INPE): http://www.dpi.inpe.br/gilberto/livro/analise/
+- Lopes, S. B. *Efeitos da dependência espacial em modelos de previsão de demanda por transporte*. Dissertação
+  (Mestrado), EESC-USP. Disponível na Biblioteca Digital de Teses e Dissertações da USP: https://www.teses.usp.br
+- Wilson, R. *John Snow's famous cholera analysis data in modern GIS formats*:
+  https://blog.rtwilson.com/john-snows-famous-cholera-analysis-data-in-modern-gis-formats/
+
+## Como citar
+
+> Cereda Junior, A. (2026). *Geointeligência Aplicada a Negócios: material de apoio* (v1.0). Geografia das Coisas /
+> PUCRS Online. https://github.com/geografiadascoisas/geointeligencia-aplicada-negocios
