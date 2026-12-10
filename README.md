@@ -52,7 +52,7 @@ expressoes/          expressões da aula (.txt para copiar, .json para importar 
 pyDownloader_GdC/    download dos alvarás pela API de dados abertos + análise exploratória
 plugins/             Temporal HUD (rótulo de ano/semestre em animações; requer QGIS 4)
 reproducao/          scripts que regeneram os resultados com qgis_process
-webgis/              docker-compose do Pilar 4 (PostGIS + GeoServer + MapStore; ponto de partida, ainda não testado)
+webgis/              docker-compose do Pilar 4 (PostGIS + GeoServer + MapStore, mesmas versões da aula) + passo a passo
 metadados/           metadados ISO 19115 (YAML de origem + XML ISO 19139)
 docs/                dicionário de dados e opções de geocodificação
 banco_dados/  fonte_dados/   preenchidas pelos arquivos do Release

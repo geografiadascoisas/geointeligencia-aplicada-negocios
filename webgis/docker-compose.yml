@@ -1,16 +1,16 @@
 # WebGIS do Pilar 4: PostGIS + GeoServer + MapStore
-# Uso:  docker compose up -d      (na pasta deste arquivo)
+# Mesmas versões do ambiente usado em aula. Uso:  docker compose up -d   (na pasta deste arquivo)
 #
-#   PostGIS    localhost:5432   banco "gis", usuário "postgres", senha "senha_segura"
-#   GeoServer  http://localhost:8080/geoserver   (admin / geoserver)
-#   MapStore   http://localhost:8081/mapstore    (admin / admin)
+#   PostGIS    localhost:5432                    banco "gis", usuário "postgres", senha "senha_segura"
+#   GeoServer  http://localhost:8080/geoserver   admin / senha_geoserver
+#   MapStore   http://localhost:8081/mapstore    admin / admin
 #
-# As credenciais são as mesmas do projeto Pilar04.qgz. São só para uso local e didático:
-# não exponha estes serviços na internet com essas senhas.
+# A conexão do PostGIS é a mesma do projeto Pilar04.qgz. As senhas são só para uso local e didático:
+# não exponha estes serviços na internet com elas.
 
 services:
   postgis:
-    image: postgis/postgis:15-3.4
+    image: postgis/postgis:15-3.3
     container_name: pucrs_postgis
     environment:
       POSTGRES_DB: gis
@@ -20,29 +20,40 @@ services:
       - "5432:5432"
     volumes:
       - postgis_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d gis"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
     restart: unless-stopped
 
   geoserver:
-    image: docker.osgeo.org/geoserver:2.26.2
+    image: kartoza/geoserver:2.28.3
     container_name: pucrs_geoserver
     environment:
-      SKIP_DEMO_DATA: "true"
+      GEOSERVER_ADMIN_USER: admin
+      GEOSERVER_ADMIN_PASSWORD: senha_geoserver
+      INITIAL_MEMORY: 1G
+      MAXIMUM_MEMORY: 2G
       CORS_ENABLED: "true"
     ports:
       - "8080:8080"
     volumes:
-      - geoserver_data:/opt/geoserver_data
+      - geoserver_data:/opt/geoserver/data_dir
     depends_on:
-      - postgis
+      postgis:
+        condition: service_healthy
     restart: unless-stopped
 
   mapstore:
-    image: geosolutionsit/mapstore2:latest
+    image: geosolutionsit/mapstore2:2026.01.02
     container_name: pucrs_mapstore
     ports:
       - "8081:8080"
     volumes:
       - mapstore_data:/usr/local/tomcat/datadir
+      # grava o banco do MapStore no volume acima (ver o arquivo)
+      - ./mapstore/geostore-datasource-ovr.properties:/usr/local/tomcat/datadir/geostore-datasource-ovr.properties:ro
     depends_on:
       - geoserver
     restart: unless-stopped
