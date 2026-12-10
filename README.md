@@ -26,13 +26,16 @@ Antes dos pilares, há o case histórico do **Dr. John Snow** (cólera, Londres,
    e **Hotspot Analysis** ([repositório](https://github.com/geografiadascoisas/HotSpotAnalysis_Plugin)).
 2. Clone ou baixe este repositório.
 3. Baixe os arquivos da página [**Releases**](../../releases) e descompacte-os **na raiz do repositório**.
-   Eles preenchem `banco_dados/` e `fonte_dados/`:
-   - `banco_dados_publico.zip`: bairros, OSM e resultados agregados (KPIs, Gi*, Moran, custo, IDW);
-   - `john_snow_1854.zip`: case John Snow;
-   - `fonte_dados_abertos.zip`: shapefile oficial dos bairros e CSV bruto dos alvarás.
+   Cada arquivo já vai para a pasta certa:
+   - `banco_dados_publico.zip` → `banco_dados/`: bairros, OSM, pontos de aptidão dos galpões e resultados
+     (KPIs, Gi*, Moran, custo de deslocamento e superfície IDW);
+   - `john_snow_1854.zip` → `banco_dados/`: case John Snow;
+   - `fonte_dados_abertos.zip` → `fonte_dados/` (shapefile oficial dos bairros) e `pyDownloader_GdC/`
+     (CSV bruto dos alvarás).
 
    Confira a integridade com `SHA256SUMS.txt`.
-4. Abra os projetos em `projetos/`: `JohnSnow.qgz`, `Pilar01.qgz` … `Pilar04.qgz`.
+4. Abra os projetos em `projetos/`: `JohnSnow.qgz`, `Pilar01.qgz`, `Pilar02_Inicio.qgz` (ponto de partida do
+   Pilar 2), `Pilar02.qgz`, `Pilar03.qgz` e `Pilar04.qgz`.
 
 Os projetos usam caminhos relativos (`../banco_dados/...`), então **não altere a estrutura de pastas**. Com o
 banco público, as camadas de pontos dos alvarás aparecem como indisponíveis até você gravar a sua própria
@@ -43,13 +46,13 @@ geocodificação no banco ([passo a passo](docs/opcoes_de_geocodificacao.md#depo
 ```
 projetos/            projetos QGIS de cada etapa
 symbology/           estilos (.qml / .sld)
-models/              modelos do Model Designer (estatística espacial, matriz de distância)
+models/              modelos do Model Designer (estatística espacial, matriz de distância, bares e restaurantes P1/P2)
 querys/              consultas salvas (.qqf)
 expressoes/          expressões da aula (.txt para copiar, .json para importar no QGIS)
 pyDownloader_GdC/    download dos alvarás pela API de dados abertos + análise exploratória
 plugins/             Temporal HUD (rótulo de ano/semestre em animações; requer QGIS 4)
 reproducao/          scripts que regeneram os resultados com qgis_process
-webgis/              docker-compose do Pilar 4 (PostGIS + GeoServer + MapStore)
+webgis/              docker-compose do Pilar 4 (PostGIS + GeoServer + MapStore; ponto de partida, ainda não testado)
 metadados/           metadados ISO 19115 (YAML de origem + XML ISO 19139)
 docs/                dicionário de dados e opções de geocodificação
 banco_dados/  fonte_dados/   preenchidas pelos arquivos do Release
@@ -65,8 +68,9 @@ Na disciplina, essa conversão foi feita com o **Google Maps Platform**. Os term
 armazenar e redistribuir livremente as coordenadas obtidas pelo serviço. Por isso, este repositório publica:
 
 - a **tabela original** dos alvarás, como baixada da Prefeitura (`fonte_dados_abertos.zip`);
-- os **resultados agregados por bairro** (KPIs, Gi*, Moran, custo de deslocamento), que não reproduzem os pontos;
-- um guia para você mesmo geocodificar a tabela, com opções abertas e gratuitas
+- os **resultados agregados**, por bairro (ano médio, KPIs, Gi*, Moran) e por galpão (custo de deslocamento),
+  que não permitem reconstruir os pontos;
+- um guia para você mesmo geocodificar a tabela, comparando opções abertas e comerciais
   ([`docs/opcoes_de_geocodificacao.md`](docs/opcoes_de_geocodificacao.md)).
 
 Geocodificar a tabela faz parte do exercício do Pilar 1: escolher o serviço exige comparar precisão, custo,
